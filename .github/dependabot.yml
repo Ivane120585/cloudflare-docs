@@ -1,13 +1,19 @@
 version: 2
 updates:
-  - package-ecosystem: "npm"
+  - package-ecosystem: "github-actions"
     directory: "/"
-    versioning-strategy: "increase"
-    commit-message:
-      prefix: "[Docs Site] "
     schedule:
-      interval: "daily"
-    assignees:
-      - "KianNH"
-    reviewers:
-      - "KianNH"
+      interval: "weekly"
+  - package-ecosystem: "gomod"
+    directory: "/tools"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "npm"
+    directories:
+      - "/.github/actions/assign-pr"
+      - "/.github/actions/issue-label-assign"
+      - "/.github/actions/label-products"
+      - "/.github/actions/label-size"
+      - "//"
+    schedule:
+      interval: "weekly"
